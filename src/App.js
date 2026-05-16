@@ -10,7 +10,8 @@ function App() {
         <LedgerProvider>
             <div className="app-canvas-frame">
                 <header className="app-main-banner">
-                    <h1>📊 Expense Tracker <span className="sub-logo">Pro</span></h1>
+                    <h1>Expense Tracker</h1>
+                     {/* <span className="sub-logo">Pro</span> */}
                 </header>
 
                 <MetricCards />
