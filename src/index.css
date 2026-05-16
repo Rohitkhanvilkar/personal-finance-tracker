@@ -1,13 +1,298 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+    --color-slate-900: #0f172a;
+    --color-slate-800: #1e293b;
+    --color-slate-700: #334155;
+    --color-slate-100: #f1f5f9;
+    --color-emerald: #10b981;
+    --color-rose: #f43f5e;
+    --radius-lg: 12px;
+    --radius-md: 6px;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+    margin: 0;
+    background-color: #f8fafc;
+    color: var(--color-slate-900);
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.app-canvas-frame {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 16px;
+}
+
+.app-main-banner h1 {
+    margin: 0 0 32px 0;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.app-main-banner .sub-logo {
+    font-size: 14px;
+    background-color: var(--color-slate-900);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    vertical-align: middle;
+}
+
+/* Metric Layout rows */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.metric-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.01);
+}
+
+.metric-card label {
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0.5px;
+}
+
+.metric-card h3 {
+    margin: 8px 0 0 0;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.metric-card.balance {
+    background-color: var(--color-slate-900);
+    color: white;
+    border-color: var(--color-slate-900);
+}
+
+.metric-card.balance label {
+    color: #94a3b8;
+}
+
+/* Dashboard Split Grid Layout rules */
+.dashboard-split-layout {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: 32px;
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .dashboard-split-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sidebar-forms-column {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.component-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+}
+
+.component-card h2 {
+    margin: 0 0 20px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-slate-800);
+}
+
+/* Structural Stack Forms Element configurations */
+.stack-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-slate-700);
+}
+
+.form-group input,
+.form-group select {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    outline: none;
+}
+
+.btn-primary {
+    background-color: var(--color-slate-900);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-slate-800);
+}
+
+/* Progress bar distributions */
+.breakdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.breakdown-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.progress-bar-track {
+    background-color: var(--color-slate-100);
+    height: 8px;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    background-color: var(--color-slate-700);
+    height: 100%;
+    border-radius: 999px;
+}
+
+/* Master Data Table presentation selectors */
+.ledger-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.ledger-header-row h2 {
+    margin: 0;
+}
+
+.filter-controls-group {
+    display: flex;
+    gap: 10px;
+}
+
+.search-box-input,
+.select-dropdown {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    outline: none;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--color-slate-100);
+    padding: 12px;
+    font-weight: 600;
+    color: var(--color-slate-700);
+}
+
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.font-mono {
+    font-family: monospace;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.text-success {
+    color: var(--color-emerald);
+}
+
+.text-danger {
+    color: var(--color-rose);
+}
+
+.text-muted {
+    color: #94a3b8;
+}
+
+.badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.bg-success-subtle {
+    background-color: #ecfdf5;
+    color: var(--color-emerald);
+}
+
+.bg-danger-subtle {
+    background-color: #fff1f2;
+    color: var(--color-rose);
+}
+
+.table-category-tag {
+    background-color: var(--color-slate-100);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.btn-delete {
+    background: none;
+    border: 1px solid #e2e8f0;
+    color: #94a3b8;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-delete:hover {
+    background-color: var(--color-rose);
+    color: white;
+    border-color: var(--color-rose);
 }
